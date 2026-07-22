@@ -1,0 +1,219 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NutriWise AI — Architecture Overview</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.6;background:#f7f8fa;color:#1f2328;padding:28px 16px}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-size:1.5rem;font-weight:700;color:#0d1b2a;margin-bottom:4px}
+  .sub{color:#57606a;font-size:.88rem;margin-bottom:24px}
+  .badge-ibm{background:#052fa5;color:#fff;border-radius:5px;padding:2px 9px;font-size:.7rem;font-weight:700;letter-spacing:.8px;vertical-align:middle}
+
+  /* section */
+  .section{margin-bottom:24px}
+  .section-title{font-size:.72rem;text-transform:uppercase;letter-spacing:1.2px;color:#57606a;font-weight:600;margin-bottom:10px;border-bottom:1px solid #e5e7eb;padding-bottom:6px}
+
+  /* cards grid */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px}
+  .card-num{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+  .card-title{font-weight:600;font-size:.95rem;margin-bottom:6px}
+  .card-body{color:#57606a;font-size:.82rem}
+  .card-body li{margin-bottom:2px}
+  .a1 .card-num{color:#1a9c6e} .a1{border-top:3px solid #1a9c6e}
+  .a2 .card-num{color:#3b5bdb} .a2{border-top:3px solid #3b5bdb}
+  .a3 .card-num{color:#e67e22} .a3{border-top:3px solid #e67e22}
+  .a4 .card-num{color:#c0392b} .a4{border-top:3px solid #c0392b}
+
+  /* flow */
+  .flow{background:#0d1b2a;border-radius:10px;padding:18px 20px;color:#c8d6e5;font-family:monospace;font-size:.82rem}
+  .flow .row{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .flow .box{background:#1e3a5f;border-radius:6px;padding:4px 10px;white-space:nowrap}
+  .flow .arrow{color:#4a6580;flex-shrink:0}
+  .flow .green{color:#1a9c6e}
+  .flow .blue{color:#5c8ddb}
+
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:.82rem}
+  th{background:#f7f8fa;text-align:left;padding:7px 10px;border:1px solid #e5e7eb;color:#57606a;font-weight:600}
+  td{padding:7px 10px;border:1px solid #e5e7eb;vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+
+  /* env block */
+  .env{background:#0d1b2a;border-radius:8px;padding:14px 16px;font-family:monospace;font-size:.8rem}
+  .env .comment{color:#4a6580}
+  .env .key{color:#a8d8a8}
+  .env .val{color:#f7c59f}
+
+  /* quick-start */
+  .steps{counter-reset:step}
+  .step{counter-increment:step;display:flex;gap:12px;margin-bottom:10px;align-items:flex-start}
+  .step::before{content:counter(step);background:#1a9c6e;color:#fff;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;margin-top:2px}
+  .step p{font-size:.85rem;color:#1f2328;margin:0}
+  .step code{background:#f0f4f8;border:1px solid #e5e7eb;border-radius:4px;padding:1px 6px;font-size:.78rem}
+
+  footer{text-align:center;margin-top:32px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:.72rem;color:#57606a}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>🥗 NutriWise AI  <span class="badge-ibm">IBM</span></h1>
+  <p class="sub">Multi-Agent Nutrition Platform · IBM watsonx.ai Granite · Flask · Bootstrap 5</p>
+
+  
+  <div class="section">
+    <div class="section-title">Four Specialist Agents</div>
+    <div class="grid">
+      <div class="card a1">
+        <div class="card-num">Agent 1</div>
+        <div class="card-title">Nutrition Knowledge</div>
+        <div class="card-body">
+          <ul>
+            <li>Answers free-form nutrition questions</li>
+            <li>Benefits of foods, vitamins, minerals</li>
+            <li>Quick-prompt buttons for common queries</li>
+            <li>Route: <code>/nutrition</code></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card a2">
+        <div class="card-num">Agent 2</div>
+        <div class="card-title">Diet Planner</div>
+        <div class="card-body">
+          <ul>
+            <li>Collects age, gender, height, weight</li>
+            <li>Dietary preference &amp; activity level</li>
+            <li>Goals: Weight Loss / Gain / Muscle / Wellness</li>
+            <li>Outputs full meal plan + macros</li>
+            <li>Route: <code>/diet-planner</code></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card a3">
+        <div class="card-num">Agent 3</div>
+        <div class="card-title">Health Advisor</div>
+        <div class="card-body">
+          <ul>
+            <li>Conditions: Diabetes, Hypertension, Obesity</li>
+            <li>Heart Disease, PCOS, High Cholesterol</li>
+            <li>Foods to include &amp; avoid</li>
+            <li>Lifestyle recommendations</li>
+            <li>Medical disclaimer always appended</li>
+            <li>Route: <code>/health-advisor</code></li>
+          </ul>
+        </div>
+      </div>
+      <div class="card a4">
+        <div class="card-num">Agent 4</div>
+        <div class="card-title">Meal Analyzer</div>
+        <div class="card-body">
+          <ul>
+            <li>Free-text meal entry (B/L/S/D)</li>
+            <li>Estimates nutritional quality &amp; macros</li>
+            <li>Identifies strengths &amp; deficiencies</li>
+            <li>Suggests healthier alternatives</li>
+            <li>Route: <code>/meal-analyzer</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-title">Request Flow</div>
+    <div class="flow">
+      <div class="row">
+        <span class="box blue">Browser (JS fetch)</span>
+        <span class="arrow">→</span>
+        <span class="box">/api/* Flask route</span>
+        <span class="arrow">→</span>
+        <span class="box green">orchestrate(feature, payload)</span>
+      </div>
+      <div class="row" style="padding-left:40px">
+        <span class="arrow">↓</span>
+        <span class="box">nutrition_knowledge_agent()</span>
+        <span style="color:#4a6580">|</span>
+        <span class="box">diet_planner_agent()</span>
+        <span style="color:#4a6580">|</span>
+        <span class="box">health_advisory_agent()</span>
+        <span style="color:#4a6580">|</span>
+        <span class="box">meal_analysis_agent()</span>
+      </div>
+      <div class="row" style="padding-left:40px">
+        <span class="arrow">↓</span>
+        <span class="box green">generate_response(prompt)</span>
+        <span class="arrow">→</span>
+        <span style="background:#052fa5;border-radius:6px;padding:4px 10px;color:#fff;font-weight:700">IBM watsonx.ai · Granite-13B-Instruct</span>
+      </div>
+      <div class="row" style="padding-left:40px">
+        <span class="arrow">↓</span>
+        <span class="box blue">JSON response → UI renders in response-box</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-title">Flask Routes</div>
+    <table>
+      <thead>
+        <tr><th>Route</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>/</code></td><td>GET</td><td>Home page — overview &amp; agent cards</td></tr>
+        <tr><td><code>/about</code></td><td>GET</td><td>Architecture, tech stack, setup guide</td></tr>
+        <tr><td><code>/nutrition</code></td><td>GET</td><td>Nutrition Knowledge Agent UI</td></tr>
+        <tr><td><code>/diet-planner</code></td><td>GET</td><td>Diet Planner Agent UI</td></tr>
+        <tr><td><code>/health-advisor</code></td><td>GET</td><td>Health Advisory Agent UI</td></tr>
+        <tr><td><code>/meal-analyzer</code></td><td>GET</td><td>Meal Analysis Agent UI</td></tr>
+        <tr><td><code>/api/nutrition</code></td><td>POST</td><td>Agent 1 JSON endpoint</td></tr>
+        <tr><td><code>/api/diet-planner</code></td><td>POST</td><td>Agent 2 JSON endpoint</td></tr>
+        <tr><td><code>/api/health-advisor</code></td><td>POST</td><td>Agent 3 JSON endpoint</td></tr>
+        <tr><td><code>/api/meal-analyzer</code></td><td>POST</td><td>Agent 4 JSON endpoint</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-title">Environment Variables (IBM watsonx.ai)</div>
+    <div class="env">
+      <span class="comment"># Required before running app.py</span><br />
+      <span class="key">WATSONX_API_KEY</span>=<span class="val">your_ibm_api_key</span><br />
+      <span class="key">WATSONX_PROJECT_ID</span>=<span class="val">your_watsonx_project_id</span><br />
+      <span class="key">WATSONX_URL</span>=<span class="val">https://us-south.ml.cloud.ibm.com</span>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-title">Quick Start</div>
+    <div class="steps">
+      <div class="step"><p>Install dependencies: <code>pip install -r requirements.txt</code></p></div>
+      <div class="step"><p>Set the three IBM watsonx.ai environment variables (see above)</p></div>
+      <div class="step"><p>Run the app: <code>python app.py</code></p></div>
+      <div class="step"><p>Open <code>http://localhost:5000</code> in your browser</p></div>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-title">Deliverables</div>
+    <table>
+      <thead><tr><th>File</th><th>Contents</th></tr></thead>
+      <tbody>
+        <tr><td><code>app.py</code></td><td>Complete single-file Flask app — all agents, orchestrator, IBM integration, HTML (inline), CSS, JS</td></tr>
+        <tr><td><code>requirements.txt</code></td><td><code>flask&gt;=3.0.0</code>  +  <code>ibm-watsonx-ai&gt;=0.2.6</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>
